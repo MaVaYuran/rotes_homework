@@ -1,0 +1,30 @@
+.loader {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	width: 40px;
+	height: 40px;
+	border: 10px solid var(--loader-border);
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: loader 1s infinite;
+}
+
+@keyframes loader {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.cardTitle {
+	flex: 1 1 auto;
+	margin: 0;
+	color: var(--card-text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-width: 0;
+}
