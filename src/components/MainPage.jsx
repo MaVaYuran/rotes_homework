@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import { useCreateTodo, useSortTodos, useFilteredTodos, useDebounce } from '../hooks';
 import { CreateForm } from './CreateForm';
 import { TodoList } from './TodoList';
@@ -7,11 +7,10 @@ import { ToggleTheme } from './ToggleTheme';
 import styles from './MainPage.module.css';
 import { TODO_URL } from '../constants';
 
-export const MainPage = ({ todos, error, isLoading, setTodos }) => {
+export const MainPage = ({ todos, setTodos, isLoading, error }) => {
 	const [isDarkMode, setIsDarkMode] = useState(false);
 	const [searchQuery, setSearchQuery] = useState('');
 
-	// const { todos, error, isLoading, setTodos } = useRequestGetTodos(TODO_URL);
 	const { title, setTitle, createTodoHandler } = useCreateTodo(TODO_URL, setTodos);
 
 	const { sortTodos } = useSortTodos(todos, setTodos);
@@ -50,6 +49,7 @@ export const MainPage = ({ todos, error, isLoading, setTodos }) => {
 				setTodos={setTodos}
 				isLoading={isLoading}
 			/>
+			<Outlet context={{ todos, setTodos }} />
 		</div>
 	);
 };

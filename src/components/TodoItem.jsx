@@ -6,14 +6,16 @@ import styles from './TodoItem.module.css';
 
 export const TodoItem = ({ todos, setTodos }) => {
 	const navigate = useNavigate();
+
 	const { editingId, setEditingId, editingTitle, setEditingTitle, updateTodoHandler } =
 		useUpdateTodo(TODO_URL, setTodos);
 	const { deleteTodoHandler } = useDeleteTodo(TODO_URL, setTodos, navigate);
 	const { toggleCompleted } = useToggleCompleted(TODO_URL, setTodos);
 
 	const { id } = useParams();
+	const numId = Number(id);
 
-	const todo = todos.find((item) => item.id === Number(id));
+	const todo = todos.find((item) => item.id === numId);
 
 	if (!todo) {
 		return <div> Loading error</div>;
@@ -30,17 +32,17 @@ export const TodoItem = ({ todos, setTodos }) => {
 					<input
 						type="checkbox"
 						checked={completed}
-						onChange={() => toggleCompleted(id, completed)}
+						onChange={() => toggleCompleted(numId, completed)}
 					/>
-					{editingId === id ? (
+					{editingId === numId ? (
 						<input
 							type="text"
 							value={editingTitle ?? ''}
 							onChange={({ target }) => setEditingTitle(target.value)}
-							onBlur={() => updateTodoHandler(id)}
+							onBlur={() => updateTodoHandler(numId)}
 							onKeyDown={(e) => {
 								if (e.key === 'Enter') {
-									updateTodoHandler(id);
+									updateTodoHandler(numId);
 								}
 							}}
 						/>
@@ -54,13 +56,13 @@ export const TodoItem = ({ todos, setTodos }) => {
 					<button
 						className={styles.updateBtn}
 						onClick={() => {
-							setEditingId(id);
+							setEditingId(numId);
 							setEditingTitle(title);
 						}}
 					>
 						<FiEdit />
 					</button>
-					<button onClick={() => deleteTodoHandler(id)} className={styles.btn}>
+					<button onClick={() => deleteTodoHandler(numId)} className={styles.btn}>
 						Удалить
 					</button>
 				</div>

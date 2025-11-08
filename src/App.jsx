@@ -7,23 +7,21 @@ import { TODO_URL } from './constants';
 import styles from './App.module.css';
 
 export const App = () => {
-	const { todos, error, isLoading, setTodos } = useRequestGetTodos(TODO_URL);
-
+	const { todos, setTodos, isLoading, error } = useRequestGetTodos(TODO_URL);
 	return (
 		<div className={styles.app}>
-			{/* <Link to="/">Главная</Link> */}
 			<Routes>
 				<Route
 					path="/"
 					element={
 						<MainPage
 							todos={todos}
-							setTodos={setTodos}
 							isLoading={isLoading}
 							error={error}
+							setTodos={setTodos}
 						/>
 					}
-				/>
+				></Route>
 				<Route path="task/:id" element={<TodoItem todos={todos} setTodos={setTodos} />} />
 				<Route path="/404" element={<NotFound />} />
 				<Route path="*" element={<Navigate to={'/404'} />} />

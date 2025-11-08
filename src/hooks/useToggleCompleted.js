@@ -11,7 +11,6 @@ export const useToggleCompleted = (TODO_URL, setTodos) => {
 		})
 			.then((response) => response.json())
 			.then((updatedTodo) => {
-				console.log('Обновлённая задача:', updatedTodo);
 				setTodos((prevTodos) =>
 					prevTodos.map((todo) => (todo.id === id ? updatedTodo : todo)),
 				);
