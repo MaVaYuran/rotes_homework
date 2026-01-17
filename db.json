@@ -1,19 +1,19 @@
 {
   "todos": [
     {
-      "title": "Оплатить коммунальные платежи, садик и кружки для ребёнка, отправить квитанции",
-      "completed": false,
-      "id": 9
-    },
-    {
-      "title": "Купить хлеб и батон",
-      "completed": false,
-      "id": 10
-    },
-    {
       "title": "Сходить на кружок рисования",
-      "completed": false,
-      "id": 12
+      "completed": true,
+      "id": "12"
+    },
+    {
+      "id": "cee4",
+      "title": "Finish all homeworks",
+      "completed": false
+    },
+    {
+      "id": "bd86",
+      "title": "Cook the meal",
+      "completed": false
     }
   ]
 }

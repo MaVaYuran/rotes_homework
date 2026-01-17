@@ -1,25 +1,15 @@
-:global .card {
-	display: flex;
-	justify-content: space-between;
-	max-width: 35%;
-	margin: 10px auto;
-	padding: 15px 20px;
-	border-radius: 12px;
-	background-color: var(--card-bg);
-	color: var(--card-text);
-}
-
-.card:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
 .cardContent {
 	display: flex;
+	justify-content: space-around;
 	align-items: center;
 	gap: 10px;
-	flex: 1;
 	min-width: 0;
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	gap: 20px;
 }
 
 .disabled {

@@ -1,3 +1,4 @@
+/* index.css */
 * {
 	box-sizing: border-box;
 }
@@ -12,7 +13,14 @@ body {
 	color: #474747;
 	background-color: #dfdfdf;
 }
-
-code {
-	font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+.card {
+	margin: 10px 100px;
+	padding: 15px 20px;
+	border-radius: 12px;
+	background-color: var(--card-bg);
+	color: var(--card-text);
+}
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
