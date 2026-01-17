@@ -9,7 +9,7 @@ export const TodoList = ({ searchQuery, filteredTodos, todos, isLoading }) => {
 			) : (
 				<ol>
 					{(searchQuery.trim ? filteredTodos : todos).map(({ id, title }) => (
-						<li key={id} className="card">
+						<li key={id} className={`${styles.cardList} card`}>
 							<Link to={`task/${id}`} className={styles.cardTitle}>
 								{title}
 							</Link>

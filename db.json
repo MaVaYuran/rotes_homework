@@ -1,8 +1,8 @@
 {
   "todos": [
     {
-      "title": "Сходить на кружок рисования",
-      "completed": true,
+      "title": "Сходить на кружок рисования, принести пластилин, карандаш и картон",
+      "completed": false,
       "id": "12"
     },
     {
@@ -12,7 +12,7 @@
     },
     {
       "id": "bd86",
-      "title": "Cook the meal",
+      "title": "Help everyone as much as you are able",
       "completed": false
     }
   ]

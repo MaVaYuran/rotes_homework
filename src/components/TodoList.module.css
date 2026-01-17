@@ -19,9 +19,15 @@
 	}
 }
 
+.cardList {
+	display: flex;
+	align-items: center;
+	margin: 10px auto;
+	max-width: 35%;
+}
+
 .cardTitle {
-	flex: 1 1 auto;
-	margin: 0;
+	flex: 1;
 	color: var(--card-text);
 	white-space: nowrap;
 	overflow: hidden;

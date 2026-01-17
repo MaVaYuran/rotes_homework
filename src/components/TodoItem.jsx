@@ -22,11 +22,13 @@ export const TodoItem = ({ todos, setTodos }) => {
 	const { completed, title } = todo;
 
 	return (
-		<>
+		<div className={styles.cardContainer}>
 			<button className={styles.btn} onClick={() => navigate(-1)}>
 				Go back
 			</button>
-			<div className={`${styles.cardContent} card`}>
+			<br />
+			<br />
+			<div className={`${styles.cardContent} card `}>
 				<div className={styles.row}>
 					<input
 						type="checkbox"
@@ -66,6 +68,6 @@ export const TodoItem = ({ todos, setTodos }) => {
 					</button>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
