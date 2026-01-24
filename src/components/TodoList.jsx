@@ -1,22 +1,18 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import styles from './TodoList.module.css';
 
-export const TodoList = ({ searchQuery, filteredTodos, todos, isLoading }) => {
+export const TodoList = ({ todos, fTodos, searchValue }) => {
 	return (
 		<>
-			{isLoading ? (
-				<div className={styles.loader}></div>
-			) : (
-				<ol>
-					{(searchQuery.trim ? filteredTodos : todos).map(({ id, title }) => (
-						<li key={id} className={`${styles.cardList} card`}>
-							<Link to={`task/${id}`} className={styles.cardTitle}>
-								{title}
-							</Link>
-						</li>
-					))}
-				</ol>
-			)}
+			<ol>
+				{(searchValue ? fTodos : todos).map(({ id, title }) => (
+					<li key={id} className={`${styles.cardList} card`}>
+						<Link to={`/todos/${id}`} className={styles.cardTitle}>
+							{title}
+						</Link>
+					</li>
+				))}
+			</ol>
 		</>
 	);
 };

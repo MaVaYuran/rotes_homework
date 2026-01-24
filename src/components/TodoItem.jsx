@@ -1,69 +1,68 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { FiEdit } from 'react-icons/fi';
-import { useDeleteTodo, useUpdateTodo, useToggleCompleted } from '../hooks';
-import { TODO_URL } from '../constants.js';
+import { RESPONCE_ERROR, TODO_URL } from '../constants.js';
 import styles from './TodoItem.module.css';
+import { useEffect, useState } from 'react';
 
-export const TodoItem = ({ todos, setTodos }) => {
+export const TodoItem = () => {
 	const navigate = useNavigate();
-
-	const { editingId, setEditingId, editingTitle, setEditingTitle, updateTodoHandler } =
-		useUpdateTodo(TODO_URL, setTodos);
-	const { deleteTodoHandler } = useDeleteTodo(TODO_URL, setTodos, navigate);
-	const { toggleCompleted } = useToggleCompleted(TODO_URL, setTodos);
-
 	const { id } = useParams();
+	const [todo, setTodo] = useState(null);
+	const [isLoading, setIsLoading] = useState(true);
 
-	const todo = todos.find((item) => item.id === id);
+	useEffect(() => {
+		fetch(`${TODO_URL}/${id}`)
+			.then((resp) => {
+				if (!resp.ok) throw RESPONCE_ERROR;
+				return resp.json();
+			})
+			.then((data) => setTodo(data))
+			.catch((error) => {
+				console.log(error);
+			})
+			.finally(() => setIsLoading(false));
+	}, [id]);
 
-	if (!todo) {
-		return <div> Loading error</div>;
-	}
-	const { completed, title } = todo;
+	const deleteTodo = async () => {
+		try {
+			const resp = await fetch(`${TODO_URL}/${id}`, { method: 'DELETE' });
+			if (!resp.ok) throw RESPONCE_ERROR;
+			navigate('/todos');
+		} catch (error) {
+			console.log(error);
+		}
+	};
+
+	const handleEdit = () => {
+		navigate(`/todos/${id}/edit`);
+	};
+
+	const toggleCompleted = () => {
+		setTodo({ ...todo, completed: !todo.completed });
+	};
+
+	if (isLoading) return <h2>Loading...</h2>;
 
 	return (
 		<div className={styles.cardContainer}>
-			<button className={styles.btn} onClick={() => navigate(-1)}>
+			<button className={styles.btn} onClick={() => navigate('/todos')}>
 				Go back
 			</button>
 			<br />
 			<br />
 			<div className={`${styles.cardContent} card `}>
 				<div className={styles.row}>
-					<input
-						type="checkbox"
-						checked={completed}
-						onChange={() => toggleCompleted(id, completed)}
-					/>
-					{editingId === id ? (
-						<input
-							type="text"
-							value={editingTitle ?? ''}
-							onChange={({ target }) => setEditingTitle(target.value)}
-							onBlur={() => updateTodoHandler(id)}
-							onKeyDown={(e) => {
-								if (e.key === 'Enter') {
-									updateTodoHandler(id);
-								}
-							}}
-						/>
-					) : (
-						<p className={`${styles.cardTitle} ${completed ? styles.disabled : ''}`}>
-							{title}
-						</p>
-					)}
+					<input type="checkbox" checked={todo.completed} onChange={toggleCompleted} />
+
+					<p className={`${styles.cardTitle} ${todo.completed ? styles.disabled : ''}`}>
+						{todo.title}
+					</p>
 				</div>
 				<div>
-					<button
-						className={styles.updateBtn}
-						onClick={() => {
-							setEditingId(id);
-							setEditingTitle(title);
-						}}
-					>
+					<button className={styles.updateBtn} onClick={handleEdit}>
 						<FiEdit />
 					</button>
-					<button onClick={() => deleteTodoHandler(id)} className={styles.btn}>
+					<button onClick={deleteTodo} className={styles.btn}>
 						Удалить
 					</button>
 				</div>

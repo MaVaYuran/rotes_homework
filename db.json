@@ -6,14 +6,19 @@
       "id": "12"
     },
     {
-      "id": "cee4",
-      "title": "Finish all homeworks",
-      "completed": false
+      "title": "Ходить 6500 шагов пешком ежедневно",
+      "completed": false,
+      "id": "NaZsUmq"
     },
     {
-      "id": "bd86",
-      "title": "Help everyone as much as you are able",
-      "completed": false
+      "title": "Приготовить наггетсы",
+      "completed": false,
+      "id": "OiXAbVa"
+    },
+    {
+      "title": "Выгулять собаку",
+      "completed": false,
+      "id": "0-scvH9"
     }
   ]
 }

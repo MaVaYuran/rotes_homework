@@ -1,55 +1,68 @@
 import { useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
-import { useCreateTodo, useSortTodos, useFilteredTodos, useDebounce } from '../hooks';
 import { CreateForm } from './CreateForm';
 import { TodoList } from './TodoList';
 import { ToggleTheme } from './ToggleTheme';
 import styles from './MainPage.module.css';
-import { TODO_URL } from '../constants';
+import { useAction } from '../hook/useAction';
+import { HiArrowDown, HiArrowUp } from 'react-icons/hi';
 
-export const MainPage = ({ todos, setTodos, isLoading, error }) => {
+export const MainPage = () => {
 	const [isDarkMode, setIsDarkMode] = useState(false);
-	const [searchQuery, setSearchQuery] = useState('');
+	const [searchValue, setSearchValue] = useState('');
+	const [order, setOrder] = useState('asc');
+	const [fTodos, setFTodos] = useState([]);
 
-	const { title, setTitle, createTodoHandler } = useCreateTodo(TODO_URL, setTodos);
+	const { todos, isLoading, error } = useAction(order, searchValue);
 
-	const { sortTodos } = useSortTodos(todos, setTodos);
-	const debouncedQuery = useDebounce(searchQuery, 300);
-	const { filteredTodos } = useFilteredTodos(todos, debouncedQuery);
+	const handleOrder = () => {
+		setOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+	};
+
+	const handleSearch = (e) => {
+		e.preventDefault();
+		setFTodos(
+			todos.filter((todo) =>
+				todo.title.toLowerCase().includes(searchValue.toLowerCase()),
+			),
+		);
+	};
+
+	if (isLoading) return <h2>Loading...</h2>;
+	if (error) return <h2>{}error</h2>;
 
 	return (
 		<div className={`${styles.main} ${isDarkMode ? styles.dark : ''}`}>
-			<NavLink to="/" style={{ textDecoration: 'none' }}>
-				Главная
-			</NavLink>
-
 			<ToggleTheme isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
-			<CreateForm
-				title={title}
-				setTitle={setTitle}
-				createTodoHandler={createTodoHandler}
-			/>
-			<button className={styles.btn} onClick={sortTodos} type="button">
-				Сортировать задачи
-			</button>
-			<input
-				className={styles.input}
-				type="text"
-				value={searchQuery}
-				onChange={({ target }) => setSearchQuery(target.value)}
-				placeholder="Найти задачу"
-			/>
-			<h3 className={styles.title}>Список дел {isLoading && 'загружается'}:</h3>
-			{error && <div className={styles.error}>{error}</div>}
+			<CreateForm />
+			<div
+				style={{
+					display: 'flex',
+					justifyContent: 'center',
+					alignItems: 'center',
+					gap: '6px',
+				}}
+			>
+				<button className={styles.btn} onClick={handleOrder}>
+					Сортировать задачи
+				</button>
+				{order === 'desc' ? (
+					<HiArrowDown style={{ fontSize: '1.2rem' }} />
+				) : (
+					<HiArrowUp style={{ fontSize: '1.2rem' }} />
+				)}
+			</div>
+			<form onSubmit={handleSearch}>
+				<input
+					className={styles.input}
+					type="text"
+					value={searchValue}
+					onChange={({ target }) => setSearchValue(target.value)}
+				/>
+				<button className={styles.btn}>Найти задачу</button>
+			</form>
+			<h3 className={styles.title}>Список дел:</h3>
 
-			<TodoList
-				searchQuery={searchQuery}
-				filteredTodos={filteredTodos}
-				todos={todos}
-				setTodos={setTodos}
-				isLoading={isLoading}
-			/>
-			<Outlet context={{ todos, setTodos }} />
+			<TodoList todos={todos} fTodos={fTodos} searchValue={searchValue} />
 		</div>
 	);
 };
